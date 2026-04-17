@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaswanth Venkata Rahul - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF3300;
+            --primary-light: #FF6B00;
+            --accent: #ff0000;
+            --blue: #0088ff;
+            --blue-light: #00d2ff;
+            --bg-color: #050505;
+            --surface-color: #111111;
+            --surface-light: #222222;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+            cursor: none; /* Custom Cursor implementation */
+        }
+
+        /* Customized Webkit Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-light);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--blue-light);
+        }
+
+        .tilt {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ---------- Animated Background Shapes ---------- */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .bg-shape-1 {
+            width: 50vw; height: 50vw;
+            background: rgba(255, 51, 0, 0.12);
+            top: -10vw; left: -10vw;
+        }
+        .bg-shape-2 {
+            width: 60vw; height: 60vw;
+            background: rgba(255, 107, 0, 0.10);
+            bottom: -20vw; right: -10vw;
+            animation-delay: -5s;
+        }
+        .bg-shape-3 {
+            width: 40vw; height: 40vw;
+            background: rgba(0, 210, 255, 0.12);
+            top: 20%; left: 30%;
+            animation: floatBlue 12s infinite alternate ease-in-out;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.15); }
+        }
+        @keyframes floatBlue {
+            0% { transform: translate(-30px, -20px) scale(1); }
+            100% { transform: translate(40px, -40px) scale(1.2); }
+        }
+
+        /* ---------- Scroll Progress Bar ---------- */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--blue-light), var(--primary-light));
+            z-index: 1002;
+            width: 0%;
+            border-radius: 0 2px 2px 0;
+            box-shadow: 0 0 10px var(--blue-light);
+        }
+
+        /* ---------- Custom Interactive Cursor ---------- */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--blue-light);
+            position: fixed;
+            top: 0; left: 0;
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--blue-light);
+            transition: opacity 0.3s;
+        }
+
+        .cursor-outline {
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(0, 210, 255, 0.5);
+            position: fixed;
+            top: 0; left: 0;
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.3s;
+        }
+        
+        .cursor-hover {
+            width: 55px;
+            height: 55px;
+            background-color: rgba(255, 107, 0, 0.1);
+            border-color: var(--primary-light);
+        }
+
+        span { color: var(--blue-light); }
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2.8rem; margin-bottom: 2rem; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
+        
+        a { text-decoration: none; color: var(--blue-light); transition: var(--transition); }
+        a:hover { color: var(--primary-light); text-shadow: 0 0 8px rgba(255,107,0,0.5); }
+
+        /* ---------- Buttons Enhancements ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            border: none;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: rgba(255,255,255,0.15);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        .btn:hover::before { width: 100%; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.5);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(5px);
+            color: var(--text-main);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: #fff;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+            border-color: transparent;
+        }
+
+        /* ---------- Navbar Enhancements ---------- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.5);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(5, 5, 5, 0.85);
+            box-shadow: 0 5px 20px rgba(0,210,255,0.15);
+        }
+
+        .nav-container {
+            width: 100%; max-width: 1200px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--primary-light); }
+
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { 
+            position: relative; color: var(--text-main); 
+            font-weight: 600; padding: 0.5rem 0; font-size: 1.1rem;
+        }
+        
+        .nav-links a::after {
+            content: ''; position: absolute;
+            bottom: 0; left: 0; width: 0; height: 3px;
+            background: linear-gradient(90deg, var(--blue-light), var(--primary-light));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-links a:hover::after, .nav-links a.active-link::after { width: 100%; }
+        .nav-links a:hover { color: #fff; text-shadow: none; }
+        .nav-links a.active-link { color: var(--blue-light); }
+
+        .section { padding: 8rem 5% 6rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+        .bg-light {
+            background-color: rgba(17, 17, 17, 0.4);
+            max-width: 100%; padding-left: 5%; padding-right: 5%;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        /* ---------- Hero Section Enhancements ---------- */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; max-width: 1200px; margin: 0 auto;
+            position: relative; z-index: 2;
+        }
+
+        .hero-content { flex: 1; max-width: 600px; }
+
+        .greeting { 
+            font-size: 1.5rem; color: var(--primary-light); margin-bottom: 0.5rem; 
+            letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+        }
+        .name { font-size: 4.8rem; margin-bottom: 0.8rem; line-height: 1.1; }
+        .name span {
+            background: linear-gradient(to right, var(--blue-light), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Auto Typing text container */
+        .role-container { height: 45px; margin-bottom: 1.8rem; }
+        .role { font-size: 2.2rem; color: var(--text-muted); display: flex; align-items: center; }
+        .typed-text { color: var(--blue-light); margin-left: 10px; font-weight: 800; }
+        .cursor { display: inline-block; width: 4px; height: 35px; background: linear-gradient(var(--blue-light), var(--primary-light)); margin-left: 4px; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .summary { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2.5rem; max-width: 95%; line-height: 1.8; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+        .hero-image {
+            flex: 1; display: flex; justify-content: center; position: relative; perspective: 1000px;
+        }
+
+        .hero-image img {
+            width: 400px; height: 400px; object-fit: cover; border-radius: 50%;
+            border: 4px solid rgba(0, 210, 255, 0.5);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.4), inset 0 0 20px rgba(0,0,0,0.6);
+            position: relative; z-index: 2;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .hero-image img:hover {
+            box-shadow: 0 0 60px rgba(0, 210, 255, 0.8), 0 0 100px rgba(255, 107, 0, 0.5);
+            border-color: var(--primary-light);
+            animation-play-state: paused;
+        }
+
+        .image-backdrop {
+            position: absolute; width: 380px; height: 380px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-light), var(--primary-light));
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 1; filter: blur(50px); opacity: 0.6;
+            animation: pulse-glow 4s infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            0% { opacity: 0.4; filter: blur(50px); transform: translate(-50%, -50%) scale(0.95); }
+            100% { opacity: 0.8; filter: blur(60px); transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .section-title { margin-bottom: 4rem; position: relative; }
+        .section-title h2 { display: inline-block; position: relative; }
+        .section-title span { color: var(--primary-light); }
+        
+        /* ---------- Skills Buttons Grid ---------- */
+        .skills-button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-btn {
+            background: linear-gradient(135deg, rgba(30,30,30,0.8), rgba(20,20,20,0.9));
+            border: 2px solid rgba(0, 210, 255, 0.4);
+            padding: 1.2rem 2.5rem;
+            font-size: 1.15rem;
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .skill-btn i {
+            font-size: 1.4rem;
+            color: var(--blue-light);
+            transition: color 0.3s;
+        }
+
+        .skill-btn:hover {
+            background: linear-gradient(135deg, var(--blue-light), var(--primary-light));
+            border-color: #fff;
+            color: #fff;
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+        }
+        
+        .skill-btn:hover i { color: #fff; }
+
+        .skill-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* ---------- Projects & Certifications Advanced Button Cards ---------- */
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;
+        }
+
+        .action-btn-card {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8), rgba(10,10,10,0.9));
+            border: 2px solid rgba(0, 210, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .action-btn-card::after {
+            content: ''; position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0,210,255,0.15) 0%, rgba(255,107,0,0.05) 100%);
+            z-index: 0; opacity: 0; transition: opacity 0.4s ease;
+        }
+
+        .action-btn-card:hover {
+            border-color: var(--blue-light);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 210, 255, 0.25), 0 0 20px rgba(255,107,0,0.1);
+        }
+        
+        .action-btn-card:hover::after { opacity: 1; }
+
+        .action-btn-card:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            color: var(--blue-light);
+            position: relative; z-index: 1;
+            transition: transform 0.3s;
+        }
+        
+        .action-btn-card:hover .action-icon {
+            transform: scale(1.1);
+            color: var(--primary-light);
+        }
+
+        .action-content { flex: 1; position: relative; z-index: 1; }
+        
+        .action-content h3 {
+            font-size: 1.6rem; color: #fff; margin-bottom: 0.5rem;
+        }
+
+        .action-content p {
+            font-size: 1.05rem; color: var(--text-muted); line-height: 1.5;
+        }
+
+        .action-arrow {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.15);
+            position: relative; z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn-card:hover .action-arrow {
+            color: var(--blue-light);
+            transform: translateX(5px);
+        }
+
+        .project-thumbnail {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            position: relative; z-index: 1;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .action-btn-card:hover .project-thumbnail {
+            transform: scale(1.1) rotate(2deg);
+            border-color: var(--primary-light);
+            box-shadow: 0 8px 20px rgba(255,107,0,0.3);
+        }
+
+        /* ---------- Static Glass Card (About Me & Contact) ---------- */
+        .static-card {
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 3rem; border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+        }
+        .static-card:hover {
+            border-color: rgba(255, 107, 0, 0.3);
+            box-shadow: 0 15px 35px rgba(255, 51, 0, 0.1), 0 0 20px rgba(0,210,255,0.1);
+        }
+
+        .about-content p, .certs-container li { font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--text-muted); }
+        .about-content h3 { margin: 2rem 0 1rem; color: var(--primary-light); font-size: 1.8rem; }
+        .about-content ul { list-style-position: inside; }
+        .about-content li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 1.15rem;}
+        .about-content li:last-child { border-bottom: none; }
+
+        /* ---------- Contact Section Formatting ---------- */
+        .contact-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;
+        }
+        .contact-info h3 { margin-bottom: 2rem; color: var(--blue-light); font-size: 2rem; }
+        .contact-info p {
+            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1.2rem; font-size: 1.15rem;
+            transition: transform 0.3s ease; font-weight: 600;
+        }
+        .contact-info p:hover { transform: translateX(10px); color: var(--primary-light); }
+        .contact-info i {
+            color: var(--blue-light); font-size: 1.6rem; width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,210,255,0.1); border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0,210,255,0.2);
+            transition: var(--transition);
+        }
+        .contact-info p:hover i {
+            background: var(--primary-light); color: #fff; box-shadow: 0 0 20px rgba(255,107,0,0.5);
+        }
+
+        .contact-form form { display: flex; flex-direction: column; gap: 1.5rem; z-index: 1; transform: translateZ(20px);}
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 1.2rem; background: rgba(5,5,5,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+            color: var(--text-main); font-family: inherit; font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--blue-light); background: rgba(20,20,20,0.8);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* ---------- Scroll Reveal Animations ---------- */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+
+        /* ---------- Media Queries ---------- */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column-reverse; text-align: center; justify-content: center; gap: 3rem; padding-top: 8rem; }
+            .hero-buttons { justify-content: center; }
+            .role { justify-content: center; }
+            .name { font-size: 3.5rem; }
+            .hero-image img { width: 300px; height: 300px; }
+            .image-backdrop { width: 280px; height: 280px; }
+            .cursor-dot, .cursor-outline { display: none; } /* Disable cursor on mobile */
+            * { cursor: auto !important; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .name { font-size: 2.8rem; }
+            .role { font-size: 1.5rem; }
+            .section { padding: 5rem 5% 4rem; }
+            .action-btn-card { flex-direction: column; text-align: center; gap: 1rem; }
+            .action-btn-card:hover .action-arrow { transform: translateY(5px); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Cursor and Progress Bars -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    
+    <!-- Background Elements -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Jaswanth<span>.</span></h1>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content reveal">
+            <h2 class="greeting">Hello, I'm</h2>
+            <h1 class="name">Jaswanth <br><span>Venkata Rahul</span></h1>
+            <div class="role-container">
+                <div class="role">I am a <span class="typed-text"></span><span class="cursor"></span></div>
+            </div>
+            <p class="summary">Motivated B.Tech student with strong problem-solving skills, seeking to apply analytical
+                thinking and data-driven decision-making to real-world challenges.</p>
+            <div class="hero-buttons">
+                <button onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="btn btn-primary"><i class="fas fa-rocket"></i> View Projects</button>
+                <a href="resume.png" target="_blank" class="btn btn-secondary"><i class="fas fa-file-image"></i> My Resume</a>
+                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</button>
+            </div>
+        </div>
+        <div class="hero-image reveal stagger-2">
+            <img src="profile.jpg" alt="Jaswanth Default" id="profile-pic" class="tilt"
+                onerror="this.src='https://ui-avatars.com/api/?name=Jaswanth+Rahul&background=0088ff&color=fff&size=400'">
+            <div class="image-backdrop"></div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="section-title reveal">
+            <h2>About <span>Me</span></h2>
+        </div>
+        <div class="about-content reveal stagger-1 static-card tilt">
+            <p><strong>Objective:</strong> Seeking an entry-level role to apply analytical thinking, data-driven
+                decision-making, and software development skills to solve real-world engineering and business
+                challenges.</p>
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <ul>
+                <li><strong>B.Tech in AI & ML</strong> - Saveetha School of Engineering (2024-2028) | CGPA: 8.79</li>
+                <li><strong>BIEAP</strong> - Vit Junior College (2022-2024) | 94.8%</li>
+                <li><strong>BSEAP</strong> - Oxford School (2021-2022) | 90.83%</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION IN BUTTONS FORMAT -->
+    <section id="skills" class="section bg-light">
+        <div class="section-title reveal">
+            <h2>My <span>Skills</span></h2>
+        </div>
+        <div class="skills-button-grid reveal stagger-1">
+            <button class="skill-btn tilt"><i class="fab fa-python"></i> Python</button>
+            <button class="skill-btn tilt"><i class="fab fa-google"></i> Google Cloud</button>
+            <button class="skill-btn tilt"><i class="fab fa-html5"></i> HTML / CSS</button>
+            <button class="skill-btn tilt"><i class="fas fa-sitemap"></i> Data Structures</button>
+            <button class="skill-btn tilt"><i class="fas fa-network-wired"></i> Computer Networks</button>
+            <button class="skill-btn tilt"><i class="fas fa-database"></i> DBMS</button>
+            <button class="skill-btn tilt"><i class="fas fa-comments"></i> Communication</button>
+            <button class="skill-btn tilt"><i class="fas fa-users"></i> Teamwork</button>
+            <button class="skill-btn tilt"><i class="fas fa-crown"></i> Leadership</button>
+            <button class="skill-btn tilt"><i class="fas fa-lightbulb"></i> Problem Solving</button>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION IN BUTTONS FORMAT -->
+    <section id="projects" class="section">
+        <div class="section-title reveal">
+            <h2>Featured <span>Projects</span></h2>
+        </div>
+        <div class="projects-grid">
+            <a href="whatsapp-schedule.png" target="_blank" class="action-btn-card reveal stagger-1 tilt">
+                <img src="whatsapp-schedule.png" alt="WhatsApp Workflow" class="project-thumbnail" onerror="this.src='https://via.placeholder.com/80x80/111/00d2ff?text=Workflow'">
+                <div class="action-content">
+                    <h3>WhatsApp Schedule Manager</h3>
+                    <p>Built an automated WhatsApp scheduling system using n8n to trigger and send scheduled reminders through workflow automation. Click to view workflow image.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-image"></i></span>
+            </a>
+            
+            <a href="https://ai.studio/apps/f3bb7edf-fe21-4cb9-b300-ddb992e2b069" target="_blank" class="action-btn-card reveal stagger-2 tilt">
+                <span class="action-icon"><i class="fas fa-robot"></i></span>
+                <div class="action-content">
+                    <h3>Next-Gen Grocery AI</h3>
+                    <p>Built an AI-powered application using Gemini AI Studio to generate data-driven insights and optimize commerce operations.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            
+            <a href="crop-yield.png.png" target="_blank" class="action-btn-card reveal stagger-3 tilt">
+                <img src="crop-yield.png.png" alt="Crop Yield Poster" class="project-thumbnail" onerror="this.src='https://via.placeholder.com/80x80/111/00d2ff?text=Poster'">
+                <div class="action-content">
+                    <h3>Crop Yield Prediction</h3>
+                    <p>Built a machine learning model using XGBoost that outperformed Random Forest in agricultural crop yield forecasting accuracy. Click to view research poster.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-image"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION IN BUTTONS FORMAT -->
+    <section id="certifications" class="section bg-light">
+        <div class="section-title reveal">
+            <h2>Certifications & <span>Achievements</span></h2>
+        </div>
+        <div class="projects-grid reveal stagger-1">
+            <a href="#" class="action-btn-card tilt">
+                <span class="action-icon"><i class="fab fa-aws"></i></span>
+                <div class="action-content">
+                    <h3>AWS Gen AI</h3>
+                    <p>Introduction to Generative AI certification from Amazon Web Services.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-certificate"></i></span>
+            </a>
+            
+            <a href="#" class="action-btn-card tilt">
+                <span class="action-icon"><i class="fas fa-award"></i></span>
+                <div class="action-content">
+                    <h3>Industry Certified</h3>
+                    <p>Earned professional certifications from Microsoft, Google, Infosys, and IBM.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-certificate"></i></span>
+            </a>
+            
+            <a href="#" class="action-btn-card tilt">
+                <span class="action-icon"><i class="fas fa-cloud"></i></span>
+                <div class="action-content">
+                    <h3>Cloud Skills</h3>
+                    <p>Earned AI awareness badges and multiple Google Cloud Skill badges.</p>
+                </div>
+                <span class="action-arrow"><i class="fas fa-certificate"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="section-title reveal">
+            <h2>Get In <span>Touch</span></h2>
+        </div>
+        <div class="contact-container reveal stagger-1">
+            <div class="static-card tilt contact-info">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:jaswanths427@gmail.com">jaswanths427@gmail.com</a></p>
+                <p><i class="fas fa-phone-alt"></i> +91 9392777759</p>
+                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/sure-jaswanth-venkata-rahul-28667133a" target="_blank">LinkedIn Profile</a></p>
+                <p><i class="fab fa-github"></i> <a href="https://github.com/jaswanths2006" target="_blank">GitHub Profile</a></p>
+            </div>
+
+            <div class="static-card tilt contact-form">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <p id="form-status" style="margin-top: 15px; font-weight: bold; display: none; text-align: center;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Custom Cursor Logic ---
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorOutline = document.getElementById('cursor-outline');
+            
+            // Check if device supports hover (ignore on mobile)
+            if (window.matchMedia("(pointer: fine)").matches) {
+                window.addEventListener('mousemove', (e) => {
+                    const posX = e.clientX;
+                    const posY = e.clientY;
+                    
+                    cursorDot.style.left = `${posX}px`;
+                    cursorDot.style.top = `${posY}px`;
+                    
+                    // Add slight delay to outline for smooth effect
+                    cursorOutline.animate({
+                        left: `${posX}px`,
+                        top: `${posY}px`
+                    }, { duration: 400, fill: "forwards" });
+                });
+                
+                // Hide cursor when mouse leaves window
+                document.addEventListener('mouseleave', () => {
+                    cursorDot.style.opacity = '0';
+                    cursorOutline.style.opacity = '0';
+                });
+                document.addEventListener('mouseenter', () => {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                });
+
+                // Hover states for interactive elements (Updated for extensive buttons)
+                const interactiveElements = document.querySelectorAll('a, button, input, textarea, .tilt');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursorOutline.classList.add('cursor-hover');
+                        cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursorOutline.classList.remove('cursor-hover');
+                        cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                    });
+                });
+            }
+
+            // --- Scroll Progress and Navbar State ---
+            const scrollProgress = document.getElementById('scroll-progress');
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                // Progress Bar
+                const totalScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                let progress = (totalScroll / windowHeight) * 100;
+                
+                if (windowHeight <= 0) progress = 100; // Handled dynamically
+                
+                scrollProgress.style.width = `${progress}%`;
+                
+                // Navbar transformation
+                if(window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // --- Auto Typing Effect ---
+            const typedTextSpan = document.querySelector(".typed-text");
+            const textArray = ["Data Innovator.", "AI Technologist.", "M.L. Expert.", "Developer."];
+            const typingDelay = 100;
+            const erasingDelay = 50;
+            const newTextDelay = 2000;
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 500);
+                }
+            }
+            if(typedTextSpan) setTimeout(type, newTextDelay);
+
+
+            // --- Active Navigation Link Highlighting ---
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 250)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active-link');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active-link');
+                    }
+                });
+            });
+
+            // --- Smooth Scrolling ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // --- Reveal Elements on Scroll ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const reveal = () => {
+                const windowHeight = window.innerHeight;
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('load', reveal);
+            window.addEventListener('scroll', reveal);
+
+            // --- Universal 3D Parallax Mouse Movement Effect ---
+            const tiltElements = document.querySelectorAll('.tilt');
+            tiltElements.forEach(element => {
+                element.addEventListener('mousemove', (e) => {
+                    const rect = element.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const tiltX = (centerY - y) / 12;
+                    const tiltY = (x - centerX) / 12;
+                    element.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                element.addEventListener('mouseleave', () => {
+                    element.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+
+            // --- Handle Contact Form Submission to Google Sheets ---
+            const contactForm = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const formStatus = document.getElementById('form-status');
+
+            // Set to your generated Google Script URL
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwytJgE7yYN2y8P2g98rm7zzS8qAmcDMtP56aKVE1dcEgcJut-53qC-lQyWmw0UZA5CIQ/exec';
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', e => {
+                    e.preventDefault();
+
+                    if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                        formStatus.style.display = 'block';
+                        formStatus.style.color = 'var(--primary-light)';
+                        formStatus.innerText = 'Please replace GOOGLE_SCRIPT_URL in HTML with your App Script URL first!';
+                        return;
+                    }
+
+                    submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                    submitBtn.disabled = true;
+
+                    fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', 
+                        body: new FormData(contactForm)
+                    })
+                        .then(() => {
+                            formStatus.style.display = 'block';
+                            formStatus.style.color = '#4CAF50'; 
+                            formStatus.innerText = 'Message sent successfully!';
+                            contactForm.reset();
+                            submitBtn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+                            submitBtn.disabled = false;
+                            setTimeout(() => { formStatus.style.display = 'none'; }, 5000);
+                        })
+                        .catch(error => {
+                            formStatus.style.display = 'block';
+                            formStatus.style.color = '#ff0000'; 
+                            formStatus.innerText = 'Error sending message! Please try again.';
+                            console.error('Error!', error.message);
+                            submitBtn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+                            submitBtn.disabled = false;
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
